@@ -1,0 +1,92 @@
+@font-face { font-family: "Fredoka"; font-weight: 400; font-style: normal; font-display: swap; src: url("Fredoka-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Fredoka"; font-weight: 700; font-style: normal; font-display: swap; src: url("Fredoka-Bold.ttf") format("truetype"); }
+
+:root { --footer-h: 40px; }
+@media (hover: hover) and (pointer: fine) { :root { --footer-h: 48px; } }
+
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+body {
+  font-family: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+  font-size: 16px; line-height: 1.5; font-weight: 400;
+  background: linear-gradient(#FCEEDD, #F6DCC2);
+  color: #5B341F;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stage {
+  position: relative;
+  height: calc(100dvh - var(--footer-h));
+  width: min(100vw, calc((100dvh - var(--footer-h)) * 370 / 824));
+  margin: 0 auto;
+  touch-action: none;
+  padding-top: env(safe-area-inset-top);
+  box-sizing: border-box;
+}
+@media (min-aspect-ratio: 370/824) {
+  #stage { border-radius: 24px; box-shadow: 0 8px 32px rgba(91, 52, 31, 0.18); overflow: hidden; }
+}
+
+#unity-canvas { width: 100%; height: 100%; display: block; touch-action: none; outline: none; background: #FCEEDD; }
+
+#loader {
+  position: absolute; inset: 0;
+  background: linear-gradient(#FCEEDD, #F6DCC2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  cursor: default;
+}
+#loader[hidden], #loader > [hidden], .err-card[hidden] { display: none; }
+#loader.ready { cursor: pointer; }
+#loader-wordmark { font-size: 28px; font-weight: 700; line-height: 1.2; }
+#loader-status, #progress-pct { font-size: 12px; font-weight: 400; line-height: 1.5; }
+#progress-track { width: 60%; height: 8px; border-radius: 4px; background: rgba(233, 185, 122, 0.4); overflow: hidden; }
+#progress-fill { width: 0; height: 100%; background: #F59A2E; border-radius: 4px; transition: width 120ms linear; }
+#tap-start { font-size: 16px; font-weight: 400; line-height: 1.5; }
+
+.err-card {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  box-sizing: border-box; width: calc(100% - 32px); max-width: 280px;
+  background: #FFFAF2; border: 1px solid #E9B97A; border-radius: 24px; padding: 16px;
+  display: flex; flex-direction: column; gap: 24px; text-align: center;
+}
+.err-card h2 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.2; }
+.err-card p { margin: 0; font-size: 16px; line-height: 1.5; }
+.reload {
+  min-height: 44px; border: 0; border-radius: 24px; padding: 0 24px;
+  background: #A85A0F; color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+}
+
+#credit {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  box-sizing: border-box; min-height: 40px;
+  background: #FFFAF2; border-top: 1px solid #E9B97A;
+  padding: 4px 16px env(safe-area-inset-bottom);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  text-align: center; font-size: 12px; line-height: 1.5;
+}
+@media (hover: hover) and (pointer: fine) { #credit { min-height: 48px; } }
+#credit a { color: #8A4E12; font-weight: 700; text-decoration: none; position: relative; }
+#credit a::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+#credit a:hover, #credit a:focus { text-decoration: underline; }
+#credit .links { white-space: nowrap; }
+@media (max-width: 359px) { #credit .links { display: block; } }
+
+a:focus-visible, .reload:focus-visible { outline: 2px solid #2F8F85; outline-offset: 2px; }
+
+kbd {
+  font: inherit; font-size: 12px; font-weight: 700;
+  padding: 4px 8px; border: 1px solid #C86F18; background: #FFFAF2; border-radius: 8px;
+}
+#key-hint { display: none; font-size: 12px; line-height: 1.5; }
+@media (hover: hover) and (pointer: fine) and (min-width: 480px) and (min-height: 480px) {
+  #key-hint { display: block; transition: opacity 200ms; }
+}
+.hint-gone { opacity: 0; transition: opacity 200ms; pointer-events: none; }
+
+@media (max-height: 479px) {
+  #credit { min-height: 40px; }
+  #credit .line2 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #progress-fill, #key-hint, .hint-gone { transition: none; }
+}
