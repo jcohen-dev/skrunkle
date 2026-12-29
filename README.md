@@ -24,10 +24,10 @@ Skrunkle is a colorful mobile puzzle game for casual puzzle fans. A scrunkly, ex
 
 | Metric | Value |
 |--------|-------|
-| Automated rules tests | 700 |
-| Levels shipped | 1,030 |
-| Levels verified solvable by the solver | 1,030 |
-| Chapters | 23 |
+| Automated rules tests | 789 |
+| Levels shipped | 1,000 |
+| Levels verified solvable by the solver | 1,000 |
+| Chapters | 26 |
 
 ## How it was made
 
