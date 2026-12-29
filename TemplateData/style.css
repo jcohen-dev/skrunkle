@@ -5,10 +5,11 @@
 @media (hover: hover) and (pointer: fine) { :root { --footer-h: 48px; } }
 
 html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+html { background: #F6DCC2; } /* the phone browser colours its own bars from this */
 body {
   font-family: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
   font-size: 16px; line-height: 1.5; font-weight: 400;
-  background: linear-gradient(#FCEEDD, #F6DCC2);
+  background: #F6DCC2 linear-gradient(#FCEEDD, #F6DCC2);
   color: #5B341F;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
