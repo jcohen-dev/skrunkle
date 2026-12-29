@@ -1,7 +1,13 @@
 @font-face { font-family: "Fredoka"; font-weight: 400; font-style: normal; font-display: swap; src: url("Fredoka-Regular.ttf") format("truetype"); }
 @font-face { font-family: "Fredoka"; font-weight: 700; font-style: normal; font-display: swap; src: url("Fredoka-Bold.ttf") format("truetype"); }
 
-:root { --footer-h: 40px; }
+:root { --footer-h: 40px; --top-h: 0px; }
+/* Phones: thin strips in the two end colours of the page, so the browser can colour its top bar like the top of the
+   page and its bottom bar like the bottom. */
+.edge { display: none; position: fixed; left: 0; right: 0; height: 8px; }
+.edge.top { top: 0; background: #FCEEDD; }
+.edge.bottom { bottom: 0; background: #F6DCC2; }
+@media (pointer: coarse) and (min-aspect-ratio: 370/824) { :root { --top-h: 8px; } .edge { display: block; } }
 @media (hover: hover) and (pointer: fine) { :root { --footer-h: 48px; } }
 
 html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -17,9 +23,9 @@ body {
 
 #stage {
   position: relative;
-  height: calc(100dvh - var(--footer-h));
-  width: min(100vw, calc((100dvh - var(--footer-h)) * 370 / 824));
-  margin: 0 auto;
+  height: calc(100dvh - var(--footer-h) - var(--top-h));
+  width: min(100vw, calc((100dvh - var(--footer-h) - var(--top-h)) * 370 / 824));
+  margin: var(--top-h) auto 0;
   touch-action: none;
   padding-top: env(safe-area-inset-top);
   box-sizing: border-box;
