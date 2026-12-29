@@ -56,20 +56,22 @@ body {
   background: #A85A0F; color: #fff; font: inherit; font-weight: 700; cursor: pointer;
 }
 
+/* The credit: name in the left corner, links in the right corner, on the page's own background.
+   With a keyboard, the controls sit in the exact middle, under the game. */
 #credit {
   position: fixed; left: 0; right: 0; bottom: 0;
-  box-sizing: border-box; min-height: 40px;
-  background: #FFFAF2; border-top: 1px solid #E9B97A;
-  padding: 4px 16px env(safe-area-inset-bottom);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  text-align: center; font-size: 12px; line-height: 1.5;
+  box-sizing: border-box; min-height: 52px;
+  padding: 6px 20px calc(6px + env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px;
+  font-size: 13px; line-height: 1.35;
 }
-@media (hover: hover) and (pointer: fine) { #credit { min-height: 48px; } }
+#credit .line1 { font-weight: 700; }
+#credit .line2 { font-size: 11px; color: #7A4A2C; }
+#credit .links { display: flex; gap: 8px; white-space: nowrap; }
 #credit a { color: #8A4E12; font-weight: 700; text-decoration: none; position: relative; }
-#credit a::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+#credit a::after { content: ""; position: absolute; left: -8px; right: -8px; top: 50%; height: 44px; transform: translateY(-50%); }
 #credit a:hover, #credit a:focus { text-decoration: underline; }
-#credit .links { white-space: nowrap; }
-@media (max-width: 359px) { #credit .links { display: block; } }
+@media (max-width: 359px) { #credit { padding-left: 12px; padding-right: 12px; font-size: 12px; } #credit .links { gap: 6px; } }
 
 a:focus-visible, .reload:focus-visible { outline: 2px solid #2F8F85; outline-offset: 2px; }
 
@@ -80,6 +82,13 @@ kbd {
 #key-hint { display: none; font-size: 12px; line-height: 1.5; }
 @media (hover: hover) and (pointer: fine) and (min-width: 480px) and (min-height: 480px) {
   #key-hint { display: block; transition: opacity 200ms; }
+  #credit { grid-template-columns: 1fr auto 1fr; }
+  #credit .links { justify-self: end; }
+}
+/* Too narrow for three across: the controls get their own line, still centred. */
+@media (hover: hover) and (pointer: fine) and (min-width: 480px) and (max-width: 719px) and (min-height: 480px) {
+  #credit { grid-template-columns: 1fr auto; row-gap: 6px; }
+  #key-hint { grid-column: 1 / -1; order: -1; justify-self: center; }
 }
 .hint-gone { opacity: 0; transition: opacity 200ms; pointer-events: none; }
 
